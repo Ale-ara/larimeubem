@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Para você, meu amor ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Sacramento&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg1:#0f0f14;--bg2:#1b152a;--rose:#ff6b9a;--gold:#ffd27d;--card:#14121b;--text:#f7f7fb;--muted:#cfcfe8;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; font-family:Poppins,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, rgba(255,107,154,.15), transparent 60%),
+                  radial-gradient(900px 700px at 80% 80%, rgba(255,210,125,.12), transparent 60%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+    .wrap{min-height:100%; display:grid; place-items:center; padding:24px}
+    .card{
+      width:min(880px, 95vw);
+      background:rgba(20,18,27,.75);
+      backdrop-filter: blur(10px);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px; padding:28px; box-shadow:0 20px 60px rgba(0,0,0,.35);
+      position:relative; overflow:hidden;
+    }
+    .ribbon{
+      position:absolute; inset:auto -40px -40px auto; transform:rotate(-18deg);
+      font: 700 14px/1 Poppins, sans-serif; letter-spacing:.12em; text-transform:uppercase;
+      color:#100e17; background:linear-gradient(90deg,var(--gold),#ffc873); padding:12px 60px; border-radius:12px;
+      box-shadow:0 10px 30px rgba(255,210,125,.25);
+    }
+    h1{
+      margin:6px 0 8px; font: 600 48px/1.1 Sacramento, cursive; color:var(--gold);
+      text-shadow: 0 2px 12px rgba(255,210,125,.25);
+    }
+    .subtitle{color:var(--muted); margin-bottom:20px}
+    .hero{
+      display:flex; gap:22px; align-items:center; flex-wrap:wrap; justify-content:center;
+    }
+    .polaroid{
+      width:160px; background:#fff; color:#111; padding:10px 10px 16px; border-radius:12px;
+      box-shadow:0 15px 25px rgba(0,0,0,.35); transform:rotate(-3deg); transition:transform .3s ease;
+    }
+    .polaroid img{width:100%; height:190px; object-fit:cover; border-radius:8px}
+    .polaroid p{margin:8px 0 0; font-size:12px; text-align:center}
+    .polaroid:hover{transform:rotate(0deg) scale(1.02)}
+    .msg{
+      font-size:16px; line-height:1.7; color:var(--text); background:rgba(255,255,255,.03);
+      border:1px dashed rgba(255,255,255,.1); padding:18px; border-radius:16px;
+    }
+    .actions{display:flex; gap:12px; flex-wrap:wrap; margin:16px 0}
+    button{
+      appearance:none; border:none; padding:12px 18px; border-radius:999px; cursor:pointer;
+      font-weight:600; transition: transform .1s ease, box-shadow .2s ease;
+      box-shadow:0 8px 20px rgba(0,0,0,.25);
+    }
+    .btn-rose{background:linear-gradient(135deg,#ff7cab,#ff5c93); color:#fff}
+    .btn-gold{background:linear-gradient(135deg,#ffd27d,#ffb268); color:#5b3a00}
+    button:active{transform:scale(.98)}
+    details{
+      background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:14px 16px;
+    }
+    summary{cursor:pointer; font-weight:700}
+    ol{margin:10px 0 0 20px}
+    .footer{margin-top:18px; font-size:13px; color:var(--muted); text-align:center}
+
+    /* Floating hearts */
+    .hearts{position: fixed; inset: 0; pointer-events:none; overflow:hidden}
+    .hearts span{position:absolute; bottom:-40px; font-size:18px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2));
+      animation: floatUp linear forwards; opacity:.8}
+    @keyframes floatUp{to{transform:translateY(-110vh) scale(1.2); opacity:0}}
+
+    .hug{display:inline-block}
+    .hug.grow{animation: hug 600ms ease}
+    @keyframes hug{50%{transform:scale(1.12)} 100%{transform:scale(1)}}
+
+    .quote{font-style:italic; opacity:.9; border-left:3px solid rgba(255,255,255,.2); padding-left:12px}
+
+    .badge{
+      display:inline-flex; gap:8px; align-items:center; padding:6px 12px; border-radius:999px;
+      background:rgba(255,255,255,.06); border:1px solid rgba(255,255,255,.1); font-size:13px; color:var(--muted)
+    }
+    .small{font-size:12px; opacity:.8}
+    a.inline{color:#ffd27d; text-underline-offset:3px}
+    /* Tempo real */
+    .realtime{margin-top:18px}
+    .since{display:flex; gap:12px; flex-wrap:wrap; margin-top:10px}
+    .timeCard{min-width:90px; text-align:center; background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:16px; padding:12px}
+    .timeCard span{display:block; font-weight:700; font-size:28px; line-height:1}
+    .timeCard label{display:block; font-size:12px; opacity:.8; margin-top:6px}
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <main class="card" role="main">
+      <div class="ribbon">feito com carinho</div>
+      <header>
+        <div class="badge" id="hello">💌 Mensagem para você</div>
+        <h1 id="titulo">Pra você, meu amor</h1>
+        <p class="subtitle" id="sub">Hoje eu só queria te lembrar o quanto você é especial pra mim. Obrigado por existir. ❤️</p>
+      </header>
+
+      <section class="hero" aria-label="Momentos">
+        <!-- Troque as imagens pelos seus momentos favoritos -->
+        <figure class="polaroid"><img src="https://i.imgur.com/Z5KRojZ.jpeg" alt="Céu cor-de-rosa ao entardecer"><p>💘</p></figure>
+        <figure class="polaroid" style="transform:rotate(2deg)"><img src="https://i.imgur.com/mAh6hUg.jpeg" alt="Duas canecas de café"><p>💘</p></figure>
+        <figure class="polaroid" style="transform:rotate(-1deg)"><img src="https://i.imgur.com/4l0apaR.jpeg" alt="Cidade à noite"><p>💘</p></figure>
+      </section>
+
+      <article class="msg">
+        <p class="quote">“Amar é encontrar na felicidade do outro a própria felicidade.”</p>
+        <p>
+          <strong id="saudacao">Oi, meu amor</strong> — hoje quero te lembrar: você ilumina meus dias, acalma minhas tempestades e dá sentido às minhas conquistas. Eu admiro o seu jeito, o seu coração e a forma como tudo fica melhor quando você sorri. 💖
+        </p>
+        
+      </article>
+
+      <div class="actions">
+        <button class="btn-rose" id="btn-motivos">10 motivos por que te amo</button>
+        <button class="btn-gold hug" id="btn-abraco">Clique para um abraço 🤗</button>
+        <button class="btn-rose" id="btn-surpresa">Surpresa de corações</button>
+      </div>
+
+      <section class="realtime" aria-label="Tempo real juntos">
+        <div class="badge">⏱️ Nosso tempo juntos</div>
+        <p class="small" id="inicioLabel">Desde <strong>27/05/2025</strong></p>
+        <div class="since" id="since">
+          <div class="timeCard"><span id="t-dias">0</span><label>dias</label></div>
+          <div class="timeCard"><span id="t-horas">0</span><label>horas</label></div>
+          <div class="timeCard"><span id="t-min">0</span><label>min</label></div>
+          <div class="timeCard"><span id="t-seg">0</span><label>seg</label></div>
+        </div>
+      </section>
+
+      <details id="motivos">
+        <summary>Ver motivos</summary>
+        <ol>
+          <li>Seu sorriso me traz paz.</li>
+          <li>Você me inspira a ser melhor.</li>
+          <li>Seu abraço é minha casa.</li>
+          <li>Seu senso de humor ilumina qualquer dia.</li>
+          <li>Seu coração é gentil e gigante.</li>
+          <li>Admiro sua força e coragem.</li>
+          <li>Você acredita em mim quando eu duvido.</li>
+          <li>Com você, até o simples fica especial.</li>
+          <li>Você é parceira em todos os momentos.</li>
+          <li>Eu amo você, do jeitinho que você é.</li>
+        </ol>
+      </details>
+
+      <section style="margin-top:18px">
+        <label class="small" for="data">Quer ver há quantos dias nos conhecemos?</label><br>
+        <input id="data" type="date" aria-label="Data especial" style="margin:8px 0 10px; padding:10px 14px; border-radius:10px; border:1px solid rgba(255,255,255,.15); background:rgba(255,255,255,.04); color:var(--text)">
+        <div id="contador" class="badge" style="display:none">⏳ Já se passaram <strong id="dias">0</strong> dias de nós dois</div>
+      </section>
+
+      <section style="margin-top:16px">
+        <div class="badge">💬 Bilhetinhos</div>
+        <p id="bilhete" style="margin-top:8px">Você é meu capítulo favorito de todos os dias.</p>
+        <div class="actions">
+          <button class="btn-gold" id="btn-bilhete">Gerar outro bilhetinho</button>
+        </div>
+      </section>
+
+      <p class="footer">Feito com carinho por <span id="autor">você</span>. 
+    </main>
+  </div>
+
+  <script>
+    // Personalização via URL: ?nome=Ana&de=Alessandro&inicio=2025-06-27
+    const params = new URLSearchParams(location.search);
+    const nome = params.get('nome') || 'Larissa';
+    const de = params.get('de') || 'Alessandro';
+    const inicioParam = params.get('inicio') || '2025-05-27';
+
+    if(nome){
+      document.getElementById('titulo').textContent = `Pra você, ${nome}`;
+      document.getElementById('saudacao').textContent = `Oi, ${nome}`;
+      document.getElementById('sub').textContent = `Hoje eu só queria te lembrar o quanto você é especial pra mim, ${nome}. ❤️`;
+    }
+    if(de){ document.getElementById('autor').textContent = de; }
+
+    // Ajusta rótulo de início
+    const inicioDate = new Date(inicioParam + 'T00:00:00');
+    const inicioLabel = document.getElementById('inicioLabel');
+    const dd = String(inicioDate.getDate()).padStart(2,'0');
+    const mm = String(inicioDate.getMonth()+1).padStart(2,'0');
+    const yyyy = inicioDate.getFullYear();
+    inicioLabel.innerHTML = `Desde <strong>${dd}/${mm}/${yyyy}</strong>`;
+
+    // Botões
+    const detalhes = document.getElementById('motivos');
+    document.getElementById('btn-motivos').addEventListener('click',()=> detalhes.open = !detalhes.open);
+
+    const abra = document.getElementById('btn-abraco');
+    abra.addEventListener('click',()=>{
+      abra.classList.add('grow');
+      setTimeout(()=>abra.classList.remove('grow'), 650);
+      soltarCoracoes(24);
+    });
+
+    document.getElementById('btn-surpresa').addEventListener('click',()=> soltarCoracoes(40));
+
+    // Contador de dias manual (campo de data)
+    const data = document.getElementById('data');
+    const area = document.getElementById('contador');
+    const span = document.getElementById('dias');
+    if (data) data.value = inicioParam; // preenche com início do namoro
+    if (data) data.addEventListener('change',()=>{
+      const d = new Date(data.value);
+      if(!isNaN(d)){
+        const hoje = new Date();
+        const diff = Math.floor((hoje - d)/(1000*60*60*24));
+        span.textContent = diff; area.style.display='inline-flex';
+      }
+    });
+
+    // Contador em tempo real desde o início do namoro
+    function atualizarTempo(){
+      const agora = new Date();
+      let diff = Math.max(0, agora - inicioDate);
+      const dias = Math.floor(diff / (1000*60*60*24)); diff -= dias*(1000*60*60*24);
+      const horas = Math.floor(diff / (1000*60*60)); diff -= horas*(1000*60*60);
+      const min = Math.floor(diff / (1000*60)); diff -= min*(1000*60);
+      const seg = Math.floor(diff / 1000);
+      document.getElementById('t-dias').textContent = dias.toString();
+      document.getElementById('t-horas').textContent = String(horas).padStart(2,'0');
+      document.getElementById('t-min').textContent = String(min).padStart(2,'0');
+      document.getElementById('t-seg').textContent = String(seg).padStart(2,'0');
+    }
+    atualizarTempo();
+    setInterval(atualizarTempo, 1000);
+
+    // Bilhetinhos
+    const bilhetes = [
+      'Você é meu lugar favorito no mundo inteiro.',
+      'Seu abraço cura qualquer dia cinza.',
+      'Eu te escolho hoje e todos os dias. ❤️',
+      'Te ouvir rir é minha música preferida.',
+      'Obrigada por ser meu porto seguro.',
+      'Com você, tudo tem mais cor.',
+      'Seu sorriso é meu superpoder favorito.',
+      'Você deixa meu mundo mais leve.']
+    const bilhete = document.getElementById('bilhete');
+    document.getElementById('btn-bilhete').addEventListener('click',()=>{
+      const i = Math.floor(Math.random()*bilhetes.length);
+      bilhete.textContent = bilhetes[i];
+      soltarCoracoes(12);
+    });
+
+    // Efeitos de corações flutuantes
+    const hearts = document.querySelector('.hearts');
+    function soltarCoracoes(qtd=20){
+      for(let i=0;i<qtd;i++){
+        const s = document.createElement('span');
+        s.textContent = Math.random()>.2 ? '❤' : '💖';
+        s.style.left = Math.random()*100 + 'vw';
+        const dur = 6 + Math.random()*4;
+        s.style.animationDuration = dur + 's';
+        s.style.fontSize = (16 + Math.random()*18) + 'px';
+        hearts.appendChild(s);
+        setTimeout(()=> s.remove(), dur*1000);
+      }
+    }
+
+    // Mensagem inicial de boas-vindas
+    soltarCoracoes(18);
+  </script>
+</body>
+</html>
